@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CS Career Readiness Tracker
 
-## Getting Started
+A web application for tracking the career readiness of CS majors and AI Certificate students. Used by faculty advisors and career advisors.
 
-First, run the development server:
+## Quick start
 
 ```bash
+cp .env.example .env
+npm install
+docker compose up -d db
+npx prisma migrate dev
+npm run prisma:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Seed credentials:**
+- Admin: `admin@example.edu` / `Admin1234!`
+- Advisor: `j.smith@example.edu` / `Advisor1234!`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See [docs/development-setup.md](docs/development-setup.md) for full setup instructions.
 
-## Learn More
+## Tech stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 16** (App Router, Server Components)
+- **PostgreSQL 16** via Prisma 7
+- **NextAuth v4** (JWT sessions, credentials provider)
+- **Tailwind CSS v4**
+- **Docker Compose** for local development and production
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Student roster with search, filter, and pagination
+- Career readiness tracking (resume, LinkedIn, GitHub status)
+- Career milestone checklist (9 milestone types)
+- Project, experience, and certification tracking
+- Advisor notes with type filtering
+- AI-generated career summaries
+- CSV import for bulk student onboarding
+- Analytics dashboard with program and experience breakdowns
+- CSV export of all student data
+- Role-based access (ADMIN / ADVISOR)
 
-## Deploy on Vercel
+## Docs
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Development setup](docs/development-setup.md)
+- [CSV import format](docs/import-format.md)
+- [Production deployment](docs/deployment.md)

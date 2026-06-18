@@ -1,0 +1,278 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  ADVISOR
+}
+
+enum ProgramType {
+  CS_MAJOR
+  AI_CERTIFICATE
+  BOTH
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  INACTIVE
+  GRADUATED
+}
+
+enum JobSearchStatus {
+  NOT_STARTED
+  EXPLORING
+  ACTIVELY_SEARCHING
+  OFFER_RECEIVED
+  PLACED
+}
+
+enum ResumeStatus {
+  NONE
+  DRAFT
+  REVIEWED
+  FINAL
+}
+
+enum LinkedinStatus {
+  NONE
+  CREATED
+  INCOMPLETE
+  COMPLETE
+}
+
+enum GithubStatus {
+  NONE
+  CREATED
+  ACTIVE
+}
+
+enum ProjectStatus {
+  IDEA
+  IN_PROGRESS
+  COMPLETED
+  DEPLOYED
+}
+
+enum ExperienceType {
+  INTERNSHIP
+  RESEARCH
+  PEER_MENTOR
+  TEACHING_ASSISTANT
+  CLUB_LEADERSHIP
+  HACKATHON
+  OTHER
+}
+
+enum ExperienceStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  WITHDREW
+}
+
+enum CertificationStatus {
+  IN_PROGRESS
+  COMPLETED
+  EXPIRED
+}
+
+enum MilestoneType {
+  RESUME_COMPLETED
+  LINKEDIN_COMPLETED
+  GITHUB_PORTFOLIO
+  CAREER_FAIR_ATTENDED
+  MOCK_INTERVIEW_COMPLETED
+  INTERNSHIP_APPLICATION_SUBMITTED
+  INTERNSHIP_SECURED
+  RESEARCH_EXPERIENCE
+  CERTIFICATION_EARNED
+}
+
+enum NoteType {
+  GENERAL
+  CAREER
+  RESUME
+  EXPERIENCE
+  FOLLOWUP
+}
+
+// ─── Models ──────────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String
+  role         Role     @default(ADVISOR)
+  passwordHash String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  assignedStudents   Student[]          @relation("AdvisorStudents")
+  advisorNotes       AdvisorNote[]      @relation("NoteAuthor")
+  resumeReviews      StudentReadiness[] @relation("ResumeReviewer")
+  recordedMilestones CareerMilestone[]  @relation("MilestoneRecorder")
+  generatedSummaries AISummary[]        @relation("SummaryGenerator")
+}
+
+model Student {
+  id                String           @id @default(uuid())
+  studentId         String?          @unique
+  firstName         String
+  lastName          String
+  email             String           @unique
+  phone             String?
+  programType       ProgramType
+  enrollmentStatus  EnrollmentStatus @default(ACTIVE)
+  graduationYear    Int?
+  assignedAdvisorId String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  assignedAdvisor User?             @relation("AdvisorStudents", fields: [assignedAdvisorId], references: [id])
+  readiness       StudentReadiness?
+  projects        Project[]
+  experiences     Experience[]
+  certifications  Certification[]
+  milestones      CareerMilestone[]
+  notes           AdvisorNote[]
+  aiSummaries     AISummary[]
+
+  @@index([email])
+  @@index([studentId])
+  @@index([programType])
+  @@index([enrollmentStatus])
+  @@index([assignedAdvisorId])
+}
+
+model StudentReadiness {
+  id                   String          @id @default(uuid())
+  studentId            String          @unique
+  jobSearchStatus      JobSearchStatus @default(NOT_STARTED)
+  careerInterests      String?
+  resumeStatus         ResumeStatus    @default(NONE)
+  resumeUrl            String?
+  resumeLastReviewedAt DateTime?
+  resumeReviewedById   String?
+  linkedinUrl          String?
+  linkedinStatus       LinkedinStatus  @default(NONE)
+  githubUrl            String?
+  githubUsername       String?
+  githubStatus         GithubStatus    @default(NONE)
+  updatedAt            DateTime        @updatedAt
+
+  student          Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  resumeReviewedBy User?   @relation("ResumeReviewer", fields: [resumeReviewedById], references: [id])
+}
+
+model Project {
+  id          String        @id @default(uuid())
+  studentId   String
+  title       String
+  description String?
+  projectUrl  String?
+  repoUrl     String?
+  techStack   String[]
+  status      ProjectStatus @default(IDEA)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+}
+
+model Experience {
+  id           String           @id @default(uuid())
+  studentId    String
+  type         ExperienceType
+  organization String
+  role         String
+  startDate    DateTime?
+  endDate      DateTime?
+  isPaid       Boolean?
+  isRemote     Boolean?
+  status       ExperienceStatus @default(IN_PROGRESS)
+  notes        String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+  @@index([studentId, type])
+}
+
+model Certification {
+  id            String              @id @default(uuid())
+  studentId     String
+  name          String
+  issuer        String?
+  issueDate     DateTime?
+  expiryDate    DateTime?
+  credentialUrl String?
+  status        CertificationStatus @default(IN_PROGRESS)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+}
+
+model CareerMilestone {
+  id           String        @id @default(uuid())
+  studentId    String
+  type         MilestoneType
+  completedAt  DateTime
+  notes        String?
+  recordedById String
+  createdAt    DateTime      @default(now())
+
+  student    Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  recordedBy User    @relation("MilestoneRecorder", fields: [recordedById], references: [id])
+
+  @@unique([studentId, type])
+  @@index([studentId])
+}
+
+model AdvisorNote {
+  id        String   @id @default(uuid())
+  studentId String
+  authorId  String
+  content   String
+  noteType  NoteType @default(GENERAL)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  author  User    @relation("NoteAuthor", fields: [authorId], references: [id])
+
+  @@index([studentId])
+  @@index([studentId, createdAt])
+}
+
+model AISummary {
+  id                   String   @id @default(uuid())
+  studentId            String
+  generatedByAdvisorId String
+  summaryContent       String
+  isLatest             Boolean  @default(true)
+  generatedAt          DateTime @default(now())
+
+  student            Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  generatedByAdvisor User    @relation("SummaryGenerator", fields: [generatedByAdvisorId], references: [id])
+
+  @@index([studentId])
+  @@index([studentId, isLatest])
+}
