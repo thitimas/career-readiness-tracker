@@ -8,6 +8,7 @@ export const createStudentSchema = z.object({
   phone: z.string().optional(),
   programType: z.enum(['CS_MAJOR', 'AI_CERTIFICATE', 'BOTH']),
   enrollmentStatus: z.enum(['ACTIVE', 'INACTIVE', 'GRADUATED']).default('ACTIVE'),
+  priorityStatus: z.enum(['ON_TRACK', 'NEEDS_ATTENTION', 'HIGH_PRIORITY']).default('ON_TRACK'),
   graduationYear: z.number().int().min(2000).max(2040).optional().nullable(),
   assignedAdvisorId: z.string().optional().nullable(),
 })

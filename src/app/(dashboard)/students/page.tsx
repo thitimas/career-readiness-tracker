@@ -9,6 +9,7 @@ import {
   ENROLLMENT_STATUS_LABELS,
   JOB_SEARCH_STATUS_LABELS,
 } from '@/types'
+import { PriorityBadge } from '@/components/students/priority-badge'
 import type { Prisma } from '@prisma/client'
 
 interface SearchParams {
@@ -157,6 +158,7 @@ export default async function StudentsPage({
               <th className="px-4 py-3 text-left font-medium text-gray-500">Name</th>
               <th className="px-4 py-3 text-left font-medium text-gray-500">Program</th>
               <th className="px-4 py-3 text-left font-medium text-gray-500">Status</th>
+              <th className="px-4 py-3 text-left font-medium text-gray-500">Priority</th>
               <th className="px-4 py-3 text-left font-medium text-gray-500">Job Search</th>
               <th className="px-4 py-3 text-left font-medium text-gray-500">Resume</th>
               <th className="px-4 py-3 text-left font-medium text-gray-500">Advisor</th>
@@ -166,7 +168,7 @@ export default async function StudentsPage({
           <tbody className="divide-y divide-gray-100">
             {students.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-gray-400">
+                <td colSpan={8} className="px-4 py-8 text-center text-gray-400">
                   No students found.
                 </td>
               </tr>
@@ -184,6 +186,9 @@ export default async function StudentsPage({
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge status={s.enrollmentStatus} />
+                  </td>
+                  <td className="px-4 py-3">
+                    <PriorityBadge status={s.priorityStatus} />
                   </td>
                   <td className="px-4 py-3 text-xs text-gray-600">
                     {s.readiness?.jobSearchStatus

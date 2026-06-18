@@ -58,6 +58,7 @@ async function main() {
       phone: '917-555-0101',
       programType: 'CS_MAJOR' as const,
       enrollmentStatus: 'ACTIVE' as const,
+      priorityStatus: 'ON_TRACK' as const,
       graduationYear: 2025,
       assignedAdvisorId: advisor1.id,
     },
@@ -69,6 +70,7 @@ async function main() {
       phone: '718-555-0102',
       programType: 'AI_CERTIFICATE' as const,
       enrollmentStatus: 'ACTIVE' as const,
+      priorityStatus: 'NEEDS_ATTENTION' as const,
       graduationYear: 2025,
       assignedAdvisorId: advisor1.id,
     },
@@ -79,6 +81,7 @@ async function main() {
       email: 'ppatel@student.example.edu',
       programType: 'BOTH' as const,
       enrollmentStatus: 'ACTIVE' as const,
+      priorityStatus: 'NEEDS_ATTENTION' as const,
       graduationYear: 2026,
       assignedAdvisorId: advisor2.id,
     },
@@ -90,6 +93,7 @@ async function main() {
       phone: '347-555-0104',
       programType: 'CS_MAJOR' as const,
       enrollmentStatus: 'ACTIVE' as const,
+      priorityStatus: 'ON_TRACK' as const,
       graduationYear: 2026,
       assignedAdvisorId: advisor2.id,
     },
@@ -100,6 +104,7 @@ async function main() {
       email: 'smartinez@student.example.edu',
       programType: 'AI_CERTIFICATE' as const,
       enrollmentStatus: 'ACTIVE' as const,
+      priorityStatus: 'ON_TRACK' as const,
       graduationYear: 2027,
       assignedAdvisorId: advisor1.id,
     },
@@ -111,6 +116,7 @@ async function main() {
       phone: '646-555-0106',
       programType: 'CS_MAJOR' as const,
       enrollmentStatus: 'ACTIVE' as const,
+      priorityStatus: 'ON_TRACK' as const,
       graduationYear: 2027,
       assignedAdvisorId: advisor2.id,
     },
@@ -121,6 +127,7 @@ async function main() {
       email: 'nosei@student.example.edu',
       programType: 'CS_MAJOR' as const,
       enrollmentStatus: 'GRADUATED' as const,
+      priorityStatus: 'ON_TRACK' as const,
       graduationYear: 2024,
       assignedAdvisorId: advisor1.id,
     },
@@ -132,6 +139,7 @@ async function main() {
       phone: '212-555-0108',
       programType: 'BOTH' as const,
       enrollmentStatus: 'ACTIVE' as const,
+      priorityStatus: 'HIGH_PRIORITY' as const,
       graduationYear: 2027,
       assignedAdvisorId: advisor2.id,
     },
@@ -142,6 +150,7 @@ async function main() {
       email: 'fhassan@student.example.edu',
       programType: 'CS_MAJOR' as const,
       enrollmentStatus: 'INACTIVE' as const,
+      priorityStatus: 'HIGH_PRIORITY' as const,
       graduationYear: 2026,
     },
     {
@@ -152,6 +161,7 @@ async function main() {
       phone: '516-555-0110',
       programType: 'AI_CERTIFICATE' as const,
       enrollmentStatus: 'ACTIVE' as const,
+      priorityStatus: 'ON_TRACK' as const,
       graduationYear: 2027,
       assignedAdvisorId: advisor1.id,
     },
@@ -178,6 +188,8 @@ async function main() {
   const aisha = await db.student.findUnique({ where: { email: 'ajohnson@student.example.edu' } })
   const marcus = await db.student.findUnique({ where: { email: 'mrivera@student.example.edu' } })
   const priya = await db.student.findUnique({ where: { email: 'ppatel@student.example.edu' } })
+  const tyler = await db.student.findUnique({ where: { email: 'tbrown@student.example.edu' } })
+  const fatima = await db.student.findUnique({ where: { email: 'fhassan@student.example.edu' } })
 
   if (aisha) {
     await db.studentReadiness.update({
@@ -338,6 +350,41 @@ async function main() {
         content:
           'Junior year student. Interested in pursuing PhD after graduation. Recommended she start building research experience this semester. Will connect her with Prof. Rodriguez.',
         noteType: 'CAREER',
+      },
+    })
+  }
+
+  if (tyler) {
+    await db.studentReadiness.update({
+      where: { studentId: tyler.id },
+      data: {
+        jobSearchStatus: 'NOT_STARTED',
+        careerInterests: 'Undecided — exploring software engineering and AI roles',
+        resumeStatus: 'NONE',
+        linkedinStatus: 'NONE',
+        githubStatus: 'NONE',
+      },
+    })
+
+    await db.advisorNote.create({
+      data: {
+        studentId: tyler.id,
+        authorId: advisor2.id,
+        content:
+          'Missed last two scheduled advising meetings. No resume, LinkedIn, or GitHub progress despite being a senior graduating this year. Flagged as high priority — needs immediate outreach.',
+        noteType: 'FOLLOWUP',
+      },
+    })
+  }
+
+  if (fatima) {
+    await db.advisorNote.create({
+      data: {
+        studentId: fatima.id,
+        authorId: advisor1.id,
+        content:
+          'Enrollment status changed to inactive this semester and student is currently unassigned to an advisor. Needs follow-up to confirm intentions before re-engaging on career readiness.',
+        noteType: 'FOLLOWUP',
       },
     })
   }

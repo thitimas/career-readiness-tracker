@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { PROGRAM_TYPE_LABELS, ENROLLMENT_STATUS_LABELS } from '@/types'
+import { PROGRAM_TYPE_LABELS, ENROLLMENT_STATUS_LABELS, PRIORITY_STATUS_LABELS } from '@/types'
 
 interface Advisor {
   id: string
@@ -19,6 +19,7 @@ interface Props {
     phone?: string | null
     programType?: string
     enrollmentStatus?: string
+    priorityStatus?: string
     graduationYear?: number | null
     assignedAdvisorId?: string | null
   }
@@ -37,6 +38,7 @@ export function StudentForm({ advisors, defaultValues, studentId }: Props) {
     phone: defaultValues?.phone ?? '',
     programType: defaultValues?.programType ?? 'CS_MAJOR',
     enrollmentStatus: defaultValues?.enrollmentStatus ?? 'ACTIVE',
+    priorityStatus: defaultValues?.priorityStatus ?? 'ON_TRACK',
     graduationYear: defaultValues?.graduationYear ? String(defaultValues.graduationYear) : '',
     assignedAdvisorId: defaultValues?.assignedAdvisorId ?? '',
   })
@@ -122,6 +124,15 @@ export function StudentForm({ advisors, defaultValues, studentId }: Props) {
             ))}
           </select>
         </div>
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Priority Status</label>
+        <select value={form.priorityStatus} onChange={set('priorityStatus')} className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none">
+          {Object.entries(PRIORITY_STATUS_LABELS).map(([k, v]) => (
+            <option key={k} value={k}>{v}</option>
+          ))}
+        </select>
       </div>
 
       <div className="flex justify-end gap-3 pt-2">

@@ -24,6 +24,7 @@ export default async function EditStudentPage({ params }: Params) {
         phone: true,
         programType: true,
         enrollmentStatus: true,
+        priorityStatus: true,
         graduationYear: true,
         assignedAdvisorId: true,
       },

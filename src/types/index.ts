@@ -27,6 +27,7 @@ export {
   Role,
   ProgramType,
   EnrollmentStatus,
+  PriorityStatus,
   JobSearchStatus,
   ResumeStatus,
   LinkedinStatus,
@@ -101,6 +102,18 @@ export const ENROLLMENT_STATUS_LABELS: Record<string, string> = {
   ACTIVE: 'Active',
   INACTIVE: 'Inactive',
   GRADUATED: 'Graduated',
+}
+
+export const PRIORITY_STATUS_LABELS: Record<string, string> = {
+  ON_TRACK: 'On Track',
+  NEEDS_ATTENTION: 'Needs Attention',
+  HIGH_PRIORITY: 'High Priority',
+}
+
+export const PRIORITY_STATUS_COLORS: Record<string, string> = {
+  ON_TRACK: 'bg-green-100 text-green-700',
+  NEEDS_ATTENTION: 'bg-yellow-100 text-yellow-700',
+  HIGH_PRIORITY: 'bg-red-100 text-red-700',
 }
 
 export const JOB_SEARCH_STATUS_LABELS: Record<string, string> = {

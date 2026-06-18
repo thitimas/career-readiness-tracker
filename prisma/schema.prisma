@@ -25,6 +25,12 @@ enum EnrollmentStatus {
   GRADUATED
 }
 
+enum PriorityStatus {
+  ON_TRACK
+  NEEDS_ATTENTION
+  HIGH_PRIORITY
+}
+
 enum JobSearchStatus {
   NOT_STARTED
   EXPLORING
@@ -131,6 +137,7 @@ model Student {
   phone             String?
   programType       ProgramType
   enrollmentStatus  EnrollmentStatus @default(ACTIVE)
+  priorityStatus    PriorityStatus   @default(ON_TRACK)
   graduationYear    Int?
   assignedAdvisorId String?
   createdAt         DateTime         @default(now())
@@ -149,6 +156,7 @@ model Student {
   @@index([studentId])
   @@index([programType])
   @@index([enrollmentStatus])
+  @@index([priorityStatus])
   @@index([assignedAdvisorId])
 }
 

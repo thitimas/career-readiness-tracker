@@ -15,6 +15,7 @@ import { MilestoneChecklist } from '@/components/students/milestone-checklist'
 import { NotesList } from '@/components/students/notes-list'
 import { AISummaryTab } from '@/components/students/ai-summary-tab'
 import { DeleteStudentButton } from '@/components/students/delete-student-button'
+import { PriorityBadge } from '@/components/students/priority-badge'
 
 type Params = { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> }
 
@@ -145,6 +146,9 @@ function OverviewTab({ student }: { student: Awaited<ReturnType<typeof db.studen
         }`}>
           {ENROLLMENT_STATUS_LABELS[student.enrollmentStatus]}
         </span>
+      </Field>
+      <Field label="Priority Status">
+        <PriorityBadge status={student.priorityStatus} />
       </Field>
       <Field label="Graduation Year">{student.graduationYear ?? '—'}</Field>
       <Field label="Phone">{student.phone ?? '—'}</Field>
