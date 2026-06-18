@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { isAdmin } from '@/lib/permissions'
-import type { MilestoneType } from '@/generated/prisma/client'
+import type { MilestoneType } from '@prisma/client'
 
 type Params = { params: Promise<{ id: string; type: string }> }
 

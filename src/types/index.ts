@@ -8,7 +8,7 @@ import type {
   CareerMilestone,
   AdvisorNote,
   AISummary,
-} from '@/generated/prisma/client'
+} from '@prisma/client'
 
 export type {
   User,
@@ -37,7 +37,7 @@ export {
   CertificationStatus,
   MilestoneType,
   NoteType,
-} from '@/generated/prisma/client'
+} from '@prisma/client'
 
 // API response shape
 export type ApiResponse<T> = { data: T; error?: never } | { data?: never; error: string }

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ALL_MILESTONE_TYPES, MILESTONE_LABELS } from '@/types'
 import { formatDate } from '@/lib/utils'
-import type { MilestoneType } from '@/generated/prisma/client'
+import type { MilestoneType } from '@prisma/client'
 
 interface Milestone {
   id: string

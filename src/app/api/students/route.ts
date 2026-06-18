@@ -5,7 +5,7 @@ import { db } from '@/lib/db'
 import { buildPaginationMeta } from '@/lib/utils'
 import { createStudentSchema, studentListQuerySchema } from '@/lib/validations/students'
 import { isAdmin } from '@/lib/permissions'
-import type { Prisma } from '@/generated/prisma/client'
+import type { Prisma } from '@prisma/client'
 
 export async function GET(req: NextRequest) {
   try {

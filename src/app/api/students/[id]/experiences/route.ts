@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { createExperienceSchema } from '@/lib/validations/students'
-import type { ExperienceType } from '@/generated/prisma/client'
+import type { ExperienceType } from '@prisma/client'
 
 type Params = { params: Promise<{ id: string }> }
 

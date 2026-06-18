@@ -9,7 +9,7 @@ import {
   ENROLLMENT_STATUS_LABELS,
   JOB_SEARCH_STATUS_LABELS,
 } from '@/types'
-import type { Prisma } from '@/generated/prisma/client'
+import type { Prisma } from '@prisma/client'
 
 interface SearchParams {
   search?: string

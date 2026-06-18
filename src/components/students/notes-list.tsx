@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { formatDateTime } from '@/lib/utils'
-import type { NoteType } from '@/generated/prisma/client'
+import type { NoteType } from '@prisma/client'
 
 const NOTE_TYPE_LABELS: Record<NoteType, string> = {
   GENERAL: 'General',
