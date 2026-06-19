@@ -140,6 +140,9 @@ model Student {
   priorityStatus    PriorityStatus   @default(ON_TRACK)
   graduationYear    Int?
   assignedAdvisorId String?
+  currentGoal       String?
+  advisorAction     String?
+  studentAction     String?
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
 

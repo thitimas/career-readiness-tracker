@@ -11,6 +11,9 @@ export const createStudentSchema = z.object({
   priorityStatus: z.enum(['ON_TRACK', 'NEEDS_ATTENTION', 'HIGH_PRIORITY']).default('ON_TRACK'),
   graduationYear: z.number().int().min(2000).max(2040).optional().nullable(),
   assignedAdvisorId: z.string().optional().nullable(),
+  currentGoal: z.string().max(1000).optional().nullable(),
+  advisorAction: z.string().max(1000).optional().nullable(),
+  studentAction: z.string().max(1000).optional().nullable(),
 })
 
 export const updateStudentSchema = createStudentSchema.partial()

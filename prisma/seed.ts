@@ -61,6 +61,9 @@ async function main() {
       priorityStatus: 'ON_TRACK' as const,
       graduationYear: 2025,
       assignedAdvisorId: advisor1.id,
+      currentGoal: 'Secure a full-time software engineering offer before graduation',
+      advisorAction: 'Introduce Aisha to fintech alumni network and review negotiation strategy',
+      studentAction: 'Apply to 5 full-time roles per week and complete two mock interviews',
     },
     {
       studentId: 'CS20210002',
@@ -73,6 +76,9 @@ async function main() {
       priorityStatus: 'NEEDS_ATTENTION' as const,
       graduationYear: 2025,
       assignedAdvisorId: advisor1.id,
+      currentGoal: 'Build a polished resume and complete first technical application',
+      advisorAction: 'Run a resume workshop and review draft within one week',
+      studentAction: 'Revise resume using workshop feedback and submit to career services for review',
     },
     {
       studentId: 'CS20220003',
@@ -84,6 +90,9 @@ async function main() {
       priorityStatus: 'NEEDS_ATTENTION' as const,
       graduationYear: 2026,
       assignedAdvisorId: advisor2.id,
+      currentGoal: 'Gain research experience to strengthen PhD applications',
+      advisorAction: 'Connect Priya with Prof. Rodriguez to discuss open research positions',
+      studentAction: 'Email Prof. Rodriguez and attend the research lab info session this semester',
     },
     {
       studentId: 'CS20220004',
@@ -142,6 +151,9 @@ async function main() {
       priorityStatus: 'HIGH_PRIORITY' as const,
       graduationYear: 2027,
       assignedAdvisorId: advisor2.id,
+      currentGoal: 'Re-engage with career planning after missed advising meetings',
+      advisorAction: 'Reach out directly to schedule a one-on-one check-in this week',
+      studentAction: 'Attend the rescheduled advising meeting and create a resume draft',
     },
     {
       studentId: 'CS20220009',

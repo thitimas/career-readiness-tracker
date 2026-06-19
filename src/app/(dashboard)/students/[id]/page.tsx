@@ -137,25 +137,42 @@ export default async function StudentDetailPage({ params, searchParams }: Params
 function OverviewTab({ student }: { student: Awaited<ReturnType<typeof db.student.findUnique>> & { assignedAdvisor: { name: string } | null } }) {
   if (!student) return null
   return (
-    <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <Field label="Student ID">{student.studentId ?? '—'}</Field>
-      <Field label="Program">{PROGRAM_TYPE_LABELS[student.programType]}</Field>
-      <Field label="Enrollment Status">
-        <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
-          student.enrollmentStatus === 'ACTIVE' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
-        }`}>
-          {ENROLLMENT_STATUS_LABELS[student.enrollmentStatus]}
-        </span>
-      </Field>
-      <Field label="Priority Status">
-        <PriorityBadge status={student.priorityStatus} />
-      </Field>
-      <Field label="Graduation Year">{student.graduationYear ?? '—'}</Field>
-      <Field label="Phone">{student.phone ?? '—'}</Field>
-      <Field label="Assigned Advisor">{student.assignedAdvisor?.name ?? '—'}</Field>
-      <Field label="Created">{formatDate(student.createdAt)}</Field>
-      <Field label="Last Updated">{formatDate(student.updatedAt)}</Field>
-    </dl>
+    <div className="space-y-6">
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field label="Student ID">{student.studentId ?? '—'}</Field>
+        <Field label="Program">{PROGRAM_TYPE_LABELS[student.programType]}</Field>
+        <Field label="Enrollment Status">
+          <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
+            student.enrollmentStatus === 'ACTIVE' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
+          }`}>
+            {ENROLLMENT_STATUS_LABELS[student.enrollmentStatus]}
+          </span>
+        </Field>
+        <Field label="Priority Status">
+          <PriorityBadge status={student.priorityStatus} />
+        </Field>
+        <Field label="Graduation Year">{student.graduationYear ?? '—'}</Field>
+        <Field label="Phone">{student.phone ?? '—'}</Field>
+        <Field label="Assigned Advisor">{student.assignedAdvisor?.name ?? '—'}</Field>
+        <Field label="Created">{formatDate(student.createdAt)}</Field>
+        <Field label="Last Updated">{formatDate(student.updatedAt)}</Field>
+      </dl>
+
+      <AdvisorActionPlanCard student={student} />
+    </div>
+  )
+}
+
+function AdvisorActionPlanCard({ student }: { student: { currentGoal: string | null; advisorAction: string | null; studentAction: string | null } }) {
+  return (
+    <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+      <h3 className="mb-3 text-sm font-semibold text-gray-700">Advisor Action Plan</h3>
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Field label="Current Goal">{student.currentGoal ?? '—'}</Field>
+        <Field label="Advisor Action">{student.advisorAction ?? '—'}</Field>
+        <Field label="Student Action">{student.studentAction ?? '—'}</Field>
+      </dl>
+    </div>
   )
 }
 

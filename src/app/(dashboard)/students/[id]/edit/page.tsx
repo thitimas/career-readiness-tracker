@@ -27,6 +27,9 @@ export default async function EditStudentPage({ params }: Params) {
         priorityStatus: true,
         graduationYear: true,
         assignedAdvisorId: true,
+        currentGoal: true,
+        advisorAction: true,
+        studentAction: true,
       },
     }),
     db.user.findMany({

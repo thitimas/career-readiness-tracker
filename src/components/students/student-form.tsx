@@ -22,6 +22,9 @@ interface Props {
     priorityStatus?: string
     graduationYear?: number | null
     assignedAdvisorId?: string | null
+    currentGoal?: string | null
+    advisorAction?: string | null
+    studentAction?: string | null
   }
   studentId?: string
 }
@@ -41,10 +44,13 @@ export function StudentForm({ advisors, defaultValues, studentId }: Props) {
     priorityStatus: defaultValues?.priorityStatus ?? 'ON_TRACK',
     graduationYear: defaultValues?.graduationYear ? String(defaultValues.graduationYear) : '',
     assignedAdvisorId: defaultValues?.assignedAdvisorId ?? '',
+    currentGoal: defaultValues?.currentGoal ?? '',
+    advisorAction: defaultValues?.advisorAction ?? '',
+    studentAction: defaultValues?.studentAction ?? '',
   })
 
   const set = (k: keyof typeof form) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [k]: e.target.value }))
 
   async function handleSubmit(e: React.FormEvent) {
@@ -58,6 +64,9 @@ export function StudentForm({ advisors, defaultValues, studentId }: Props) {
       phone: form.phone || undefined,
       graduationYear: form.graduationYear ? parseInt(form.graduationYear, 10) : undefined,
       assignedAdvisorId: form.assignedAdvisorId || undefined,
+      currentGoal: form.currentGoal || undefined,
+      advisorAction: form.advisorAction || undefined,
+      studentAction: form.studentAction || undefined,
     }
 
     const url = studentId ? `/api/students/${studentId}` : '/api/students'
@@ -135,6 +144,15 @@ export function StudentForm({ advisors, defaultValues, studentId }: Props) {
         </select>
       </div>
 
+      <div className="border-t border-gray-200 pt-4">
+        <h3 className="text-sm font-semibold text-gray-700">Advisor Action Plan</h3>
+        <div className="mt-3 space-y-4">
+          <TextAreaField label="Current Goal" id="currentGoal" value={form.currentGoal} onChange={set('currentGoal')} placeholder="e.g. Secure a summer internship" />
+          <TextAreaField label="Advisor Action" id="advisorAction" value={form.advisorAction} onChange={set('advisorAction')} placeholder="What the advisor will do to support this goal" />
+          <TextAreaField label="Student Action" id="studentAction" value={form.studentAction} onChange={set('studentAction')} placeholder="What the student is expected to do" />
+        </div>
+      </div>
+
       <div className="flex justify-end gap-3 pt-2">
         <button type="button" onClick={() => router.back()} className="rounded-md border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
           Cancel
@@ -153,6 +171,20 @@ function Field({ label, id, ...props }: { label: string; id: string } & React.In
       <label htmlFor={id} className="block text-sm font-medium text-gray-700">{label}</label>
       <input
         id={id}
+        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+        {...props}
+      />
+    </div>
+  )
+}
+
+function TextAreaField({ label, id, ...props }: { label: string; id: string } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium text-gray-700">{label}</label>
+      <textarea
+        id={id}
+        rows={2}
         className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
         {...props}
       />
